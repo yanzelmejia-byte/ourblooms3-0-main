@@ -1,4 +1,3 @@
-import { flowers } from '../../data/flowers.js'
 import heroDesktop from "../../assets/flowers/hero-coral-flower.png";
 import heroTablet from "../../assets/flowers/hero-coral-flower-tablet.png";
 import heroMobile from "../../assets/flowers/hero-hero-coral-flower-mobile.png";

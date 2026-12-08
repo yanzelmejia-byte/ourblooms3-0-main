@@ -1,41 +1,32 @@
 import { useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/useAuth.js'
+import { logOut } from '../services/auth.js'
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const currentPage = window.location.pathname.replace(/\/$/, '')
-  const isHome = currentPage === ''
-  const links = isHome
-    ? [
-        { label: 'Menu', href: '#what-we-do' },
-        { label: 'Order', href: 'mailto:hello@ourblooms.com' },
-        { label: 'Profile', href: '/about' },
-        { label: 'Sign Up', href: '/signup' },
-        { label: 'Log In', href: '/login' },
-      ]
-    : [
-        { label: 'Gallery', href: '/gallery' },
-        { label: 'About', href: '/about' },
-        { label: 'Contact', href: 'mailto:hello@ourblooms.com' },
-        { label: 'Sign Up', href: '/signup' },
-        { label: 'Log In', href: '/login' },
-      ]
+  const { user } = useAuth()
+  const navigate = useNavigate()
+
+  async function handleLogOut() {
+    await logOut()
+    setMenuOpen(false)
+    navigate('/login')
+  }
+
+  const closeMenu = () => setMenuOpen(false)
+  const link = (label, to) => <NavLink key={label} to={to} onClick={closeMenu}>{label}</NavLink>
 
   return (
     <header className="site-header">
-      <a className="wordmark" href="/" aria-label="Our Blooms home">Jannat</a>
-      <button
-        className={`menu-toggle${menuOpen ? ' is-open' : ''}`}
-        type="button"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
-        <span />
-        <span />
-        <span />
+      <Link className="wordmark" to="/" aria-label="Our Blooms home">Jannat</Link>
+      <button className={`menu-toggle${menuOpen ? ' is-open' : ''}`} type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+        <span /><span /><span />
       </button>
       <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-        {links.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
+        {link('Gallery', '/gallery')}{link('About', '/about')}
+        <a href="mailto:hello@ourblooms.com" onClick={closeMenu}>Contact</a>
+        {user ? <>{link('Account', '/account')}<button type="button" className="nav-logout" onClick={handleLogOut}>Log out</button></> : <>{link('Sign up', '/signup')}{link('Log in', '/login')}</>}
       </nav>
     </header>
   )
