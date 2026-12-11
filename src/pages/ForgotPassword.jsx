@@ -22,7 +22,7 @@ function ForgotPassword() {
     }
   }
 
-  return <main className="auth-page"><section className="auth-card auth-card-login" aria-labelledby="forgot-title">
+  return <main className="auth-page auth-page-with-background"><section className="auth-card auth-card-login" aria-labelledby="forgot-title">
     <p className="auth-eyebrow">We can help</p><h1 id="forgot-title">Reset your password</h1>
     <form onSubmit={handleSubmit}>
       <label htmlFor="forgot-email">Email</label><input id="forgot-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />

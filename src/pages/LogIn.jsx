@@ -10,7 +10,7 @@ function LogIn() {
   const [isLoading, setIsLoading] = useState(false)
   const { user, loading } = useAuth()
   const navigate = useNavigate()
-  if (loading) return <main className="auth-page"><p>Loading…</p></main>
+  if (loading) return <main className="auth-page auth-page-with-background"><p>Loading…</p></main>
   if (user) return <Navigate to="/account" replace />
 
   async function handleSubmit(event) {
@@ -28,7 +28,7 @@ function LogIn() {
     }
   }
 
-  return <main className="auth-page"><section className="auth-card auth-card-login" aria-labelledby="login-title">
+  return <main className="auth-page auth-page-with-background"><section className="auth-card auth-card-login" aria-labelledby="login-title">
     <p className="auth-eyebrow">Welcome back</p><h1 id="login-title">Log in</h1>
     <form onSubmit={handleSubmit}>
       <label htmlFor="login-email">Email</label><input id="login-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
