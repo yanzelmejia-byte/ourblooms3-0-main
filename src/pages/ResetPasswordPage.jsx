@@ -12,8 +12,8 @@ function ResetPasswordPage() {
   const { user, loading, isPasswordRecovery } = useAuth()
   const navigate = useNavigate()
 
-  if (loading) return <main className="auth-page"><p>Loading…</p></main>
-  if (!user || !isPasswordRecovery) return <main className="auth-page"><section className="auth-card auth-card-login">
+  if (loading) return <main className="auth-page auth-page-with-background"><p>Loading…</p></main>
+  if (!user || !isPasswordRecovery) return <main className="auth-page auth-page-with-background"><section className="auth-card auth-card-login">
     <h1>Reset link unavailable</h1><p className="auth-message auth-error">This link is invalid or has expired.</p>
     <p className="auth-switch"><Link to="/forgot-password">Request a new reset link</Link></p>
   </section></main>
@@ -41,7 +41,7 @@ function ResetPasswordPage() {
     }
   }
 
-  return <main className="auth-page"><section className="auth-card auth-card-login" aria-labelledby="reset-title">
+  return <main className="auth-page auth-page-with-background"><section className="auth-card auth-card-login" aria-labelledby="reset-title">
     <p className="auth-eyebrow">One more step</p><h1 id="reset-title">Choose a new password</h1>
     <form onSubmit={handleSubmit} noValidate>
       <label htmlFor="new-password">New password</label><input id="new-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />

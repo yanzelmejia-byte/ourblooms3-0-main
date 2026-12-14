@@ -1019,6 +1019,17 @@ img {
   background-size: 100% 100%;
 }
 
+.auth-page-with-background {
+  background-image: url('../assets/signup-desktop.png');
+  background-size: cover;
+}
+
+@media (max-width: 1024px) {
+  .auth-page-with-background {
+    background-image: url('../assets/signup-tablet.png');
+  }
+}
+
 .auth-card {
   width: min(100%, 500px);
   padding: clamp(24px, 4vw, 42px);
@@ -1214,6 +1225,10 @@ img {
   .auth-page {
     min-height: calc(100vh - 88px);
     padding: 28px 6px 40px;
+  }
+
+  .auth-page-with-background {
+    background-image: url('../assets/signup-mobile.png');
   }
 
   .auth-card {

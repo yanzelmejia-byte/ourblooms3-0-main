@@ -12,7 +12,7 @@ function SignUpPage() {
   const [isLoading, setIsLoading] = useState(false)
   const { user, loading } = useAuth()
   const navigate = useNavigate()
-  if (loading) return <main className="auth-page"><p>Loading…</p></main>
+  if (loading) return <main className="auth-page auth-page-with-background"><p>Loading…</p></main>
   if (user) return <Navigate to="/account" replace />
 
   async function handleSubmit(event) {
@@ -34,7 +34,7 @@ function SignUpPage() {
     }
   }
 
-  return <main className="auth-page"><section className="auth-card" aria-labelledby="signup-title">
+  return <main className="auth-page auth-page-with-background"><section className="auth-card" aria-labelledby="signup-title">
     <p className="auth-eyebrow">A little more OurBlooms</p><h1 id="signup-title">Create your account</h1>
     <form onSubmit={handleSubmit} noValidate>
       <label htmlFor="full-name">Full name</label><input id="full-name" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
