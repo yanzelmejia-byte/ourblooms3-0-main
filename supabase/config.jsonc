@@ -1,0 +1,12 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "ourblooms",
+  "auth": {
+    "enabled": true,
+    "site_url": "https://zany-fishstick-vp6r4q4wg769fx9v9-5173.app.github.dev",
+    "additional_redirect_urls": [
+      "https://zany-fishstick-vp6r4q4wg769fx9v9-5173.app.github.dev",
+      "https://zany-fishstick-vp6r4q4wg769fx9v9-5173.app.github.dev/reset-password"
+    ]
+  }
+}
