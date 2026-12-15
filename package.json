@@ -8,8 +8,9 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "db:start": "(sudo iptables-legacy -C FORWARD -i br-+ -j ACCEPT 2>/dev/null || (sudo iptables-legacy -I FORWARD -i br-+ -j ACCEPT && sudo iptables-legacy -I FORWARD -o br-+ -j ACCEPT)) && supabase start",
-    "db:stop": "supabase stop"
+    "db:start": "node scripts/start-supabase.mjs",
+    "db:stop": "node scripts/stop-supabase.mjs",
+    "db:env": "node scripts/write-supabase-env.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
