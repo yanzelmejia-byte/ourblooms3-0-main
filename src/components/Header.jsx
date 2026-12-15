@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth.js'
 import { logOut } from '../services/auth.js'
+import { useCart } from '../context/useCart.js'
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { user } = useAuth()
+  const { cartCount } = useCart()
   const navigate = useNavigate()
 
   async function handleLogOut() {
@@ -24,7 +26,7 @@ function Header() {
         <span /><span /><span />
       </button>
       <nav className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
-        {link('Gallery', '/gallery')}{link('About', '/about')}
+        {link('Gallery', '/gallery')}{link('About', '/about')}{link(`Cart (${cartCount})`, '/cart')}
         <a href="mailto:hello@ourblooms.com" onClick={closeMenu}>Contact</a>
         {user ? <>{link('Account', '/account')}<button type="button" className="nav-logout" onClick={handleLogOut}>Log out</button></> : <>{link('Sign up', '/signup')}{link('Log in', '/login')}</>}
       </nav>

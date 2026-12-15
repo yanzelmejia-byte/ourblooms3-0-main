@@ -19,22 +19,15 @@ export function supabaseEnvironment() {
 }
 
 export function runSupabase(args, options = {}) {
-  const isWindows = process.platform === 'win32'
-  const cliPath = join(
-    process.cwd(),
-    'node_modules',
-    '.bin',
-    isWindows ? 'supabase.cmd' : 'supabase',
-  )
+  const cliPath = join(process.cwd(), 'node_modules', 'supabase', 'dist', 'supabase.js')
 
   if (!existsSync(cliPath)) {
     console.error('Supabase CLI is missing. Run `npm install` in the project folder, then try again.')
     return { status: 1 }
   }
 
-  return spawnSync(cliPath, args, {
+  return spawnSync(process.execPath, [cliPath, ...args], {
     stdio: 'inherit',
-    shell: isWindows,
     ...options,
     env: { ...supabaseEnvironment(), ...options.env },
   })

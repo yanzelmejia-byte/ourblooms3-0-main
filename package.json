@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "db:start": "node scripts/start-supabase.mjs",
     "db:stop": "node scripts/stop-supabase.mjs",
-    "db:env": "node scripts/write-supabase-env.mjs"
+    "db:migrate": "node scripts/migrate-supabase.mjs",
+    "db:env": "node scripts/write-supabase-env.mjs",
+    "db:verify": "node scripts/verify-shop-local.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

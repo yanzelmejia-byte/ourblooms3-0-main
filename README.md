@@ -1,20 +1,26 @@
-<<<<<<< HEAD
-# React + Vite
+# OurBlooms
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+OurBlooms is a React and Vite flower shop backed by Supabase. It includes account sign-up, login, password reset, a database-driven flower shop, per-account carts, checkout, and private order confirmations.
 
-Currently, two official plugins are available:
+## Run locally on Windows
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Open Docker Desktop and wait for it to finish starting.
+2. In this folder, run `npm install` if needed.
+3. Start Supabase with `npm run db:start`.
+4. Apply the database migrations and product seed data with `npm run db:migrate`.
+5. Write the local API URL and key to the ignored `.env.local` file with `npm run db:env`.
+6. Start the website with `npm run dev`, then open the Vite URL (usually `http://localhost:5173`).
 
-## React Compiler
+Run `npm run db:verify` to check the seeded products, order creation, and that one account cannot read or add items to another account's order. The command creates temporary local test accounts and deletes them when it finishes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Local Supabase Studio is at `http://localhost:54323`, and local reset emails are captured at `http://localhost:54324`.
 
-## Expanding the ESLint configuration
+## Shop features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# ourblooms3-0
->>>>>>> ec27c6c4123cf0edfef171619f5458fd30fe782b
+- Shop products and prices load from the `products` table.
+- Cart items are saved in browser storage under a separate key for each signed-in user.
+- Checkout writes an `orders` row and related `order_items` rows.
+- Row Level Security policies limit order reads and writes to the signed-in owner.
+- `unit_price` records the price paid at checkout, so later product price changes do not rewrite order history.
+
+See [LOCAL_WINDOWS_SETUP.md](LOCAL_WINDOWS_SETUP.md) for troubleshooting and daily startup steps. Database changes are tracked in `supabase/migrations` and should be committed with the code.

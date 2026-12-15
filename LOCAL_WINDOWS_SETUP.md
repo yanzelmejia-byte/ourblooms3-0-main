@@ -11,14 +11,20 @@
    ```
 
    The first start downloads the service images and can take a few minutes.
-4. Generate this computer's local Supabase URL and publishable key:
+4. Apply the shop tables and starter product data:
+
+   ```powershell
+   npm run db:migrate
+   ```
+
+5. Generate this computer's local Supabase URL and publishable key:
 
    ```powershell
    npm run db:env
    ```
 
    This creates `.env.local`, which is ignored by Git. Do not copy Codespaces credentials into it.
-5. Start the website:
+6. Start the website:
 
    ```powershell
    npm run dev
@@ -39,6 +45,10 @@ npm run db:stop
 ```
 
 The local users and data belong to this computer's local database and are separate from the Codespace database.
+
+## Run in GitHub Codespaces
+
+The same `npm run db:start`, `npm run db:migrate`, `npm run db:env`, and `npm run dev` commands work in the Codespace. Make the app port 5173 and Supabase API port 54321 Public in the Ports panel. Keep the database port 54322 private. If the Codespace gets a different name, update its Vite 5173 URL in `supabase/config.jsonc` under `auth.additional_redirect_urls` before testing password reset.
 
 ## If a port is busy
 

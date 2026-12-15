@@ -194,7 +194,9 @@
       "http://localhost:5173",
       "http://localhost:5173/reset-password",
       "http://127.0.0.1:5173",
-      "http://127.0.0.1:5173/reset-password"
+      "http://127.0.0.1:5173/reset-password",
+      "https://zany-fishstick-vp6r4q4wg769fx9v9-5173.app.github.dev",
+      "https://zany-fishstick-vp6r4q4wg769fx9v9-5173.app.github.dev/reset-password"
     ],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
